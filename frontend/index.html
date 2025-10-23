@@ -1,0 +1,30 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ChatBot de Problemas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="chat-container">
+  <h2> ChatBot de Problemas</h2>
+  <input type="text" id="pregunta" placeholder="Escribe tu consulta">
+  <button onclick="enviarPregunta()">Enviar</button>
+  <div id="respuesta"></div>
+</div>
+
+<script>
+async function enviarPregunta() {
+    const pregunta = document.getElementById("pregunta").value;
+    const res = await fetch("http://127.0.0.1:5000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pregunta })
+    });
+    const data = await res.json();
+    document.getElementById("respuesta").innerText = data.respuesta;
+}
+</script>
+</body>
+</html>
